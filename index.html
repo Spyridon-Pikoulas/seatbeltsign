@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Seatbelt Sign: a turbulence forecast for your own flight</title>
+  <meta name="description" content="Your flight’s own turbulence forecast, and a calm voice for every bump. For nervous flyers, on iPhone.">
+  <meta name="theme-color" content="#0F0F21">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://seatbeltsign.pikoulas.com/">
+  <meta property="og:title" content="Seatbelt Sign">
+  <meta property="og:description" content="Your flight’s own turbulence forecast, and a calm voice for every bump.">
+  <meta property="og:image" content="https://seatbeltsign.pikoulas.com/media/icon.jpg">
+  <link rel="icon" href="/media/favicon.png">
+  <link rel="apple-touch-icon" href="/media/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/" translate="no" aria-current="page"><img src="/media/favicon.png" alt="" width="32" height="32">Seatbelt Sign</a>
+    <nav aria-label="Help and policies"><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="pitch">
+        <h1>Your flight’s own turbulence forecast, and a calm voice for every bump.</h1>
+        <p class="lede">Seatbelt Sign is a calm companion for nervous flyers. Add your flight and it works out the air along your own route, at your height and your time, from NOAA’s global weather model: where it should be smooth, where it may get bumpy, for how long, and why.</p>
+        <div class="get">
+          <p class="store soon">Coming soon to the App Store</p>
+          <p class="note">For iPhone. The panic button is always free.</p>
+        </div>
+      </div>
+
+      <div class="flight" aria-hidden="true">
+        <div class="sign"><svg viewBox="0 0 256 256"><path d="M128,112a44,44,0,1,1,44-44A44.05,44.05,0,0,1,128,112Zm72,104H77.16L197.29,110a8.17,8.17,0,0,0,1.1-1.19,8.07,8.07,0,0,0,1.61-5.08A8,8,0,0,0,186.71,98l-24.54,21.65A80,80,0,0,0,49,179.25a8.33,8.33,0,0,0-.1,1.1L48,223.83A8,8,0,0,0,56,232H200a8,8,0,0,0,0-16Zm-11.88-73a8,8,0,0,0-6.25,1.94L119.47,200H200a8,8,0,0,0,8-8,79.6,79.6,0,0,0-14.27-45.62A8,8,0,0,0,188.12,143Z"/></svg></div>
+        <p class="chip on">Bumpy for about 35 minutes</p>
+        <p class="chip off">Smooth air again</p>
+        <svg class="chart" viewBox="0 0 640 360">
+          <path class="profile" d="M40 236L130 90H510L600 236"/>
+          <g class="bars">
+            <rect class="smooth" x="40" y="280" width="108" height="20" rx="6"/>
+            <rect class="ripples" x="152" y="262" width="36" height="38" rx="6"/>
+            <rect class="smooth" x="192" y="280" width="134" height="20" rx="6"/>
+            <rect class="bumpy" x="330" y="216" width="58" height="84" rx="6"/>
+            <rect class="ripples" x="392" y="262" width="22" height="38" rx="6"/>
+            <rect class="smooth" x="418" y="280" width="140" height="20" rx="6"/>
+            <rect class="ripples" x="562" y="262" width="38" height="38" rx="6"/>
+          </g>
+          <g class="hours"><text x="112" y="330">1 h</text><text x="224" y="330">2 h</text><text x="336" y="330">3 h</text><text x="448" y="330">4 h</text><text x="560" y="330">5 h</text></g>
+          <defs><path id="plane" d="M14 0c0-1.6-1.6-2.4-3.2-2.4H4L-3-11h-3.4l3.6 8.6H-9l-3-3.2h-2.6l2 5.6-2 5.6h2.6l3-3.2h6.2L-6.4 11H-3L4 2.4h6.8C12.4 2.4 14 1.6 14 0Z"/></defs>
+          <g class="moving"><animateMotion dur="7s" begin="indefinite" fill="freeze" rotate="auto" calcMode="spline" keyPoints="0;0.516;0.596;1" keyTimes="0;0.4;0.75;1" keySplines="0.4 0 0.6 1;0 0 1 1;0.4 0 0.6 1" path="M20 236H40L130 90H510L600 236H615"/><g class="jolt"><use href="#plane"/></g></g>
+          <use class="still" href="#plane" x="615" y="236"/>
+        </svg>
+      </div>
+    </section>
+    <script>
+      // The flight takes off once half the chart is on screen: on a phone it starts below the fold.
+      (() => {
+        const hero = document.querySelector('.hero'), motion = hero.querySelector('animateMotion');
+        hero.classList.add('waiting');
+        new IntersectionObserver((seen, watch) => {
+          if (!seen[0].isIntersecting) return;
+          watch.disconnect();
+          hero.classList.remove('waiting');
+          motion.beginElementAt(0.6);
+        }, { threshold: 0.5 }).observe(hero.querySelector('.flight'));
+      })();
+    </script>
+
+    <section class="trip" aria-labelledby="trip">
+      <h2 id="trip">From the gate to the ground</h2>
+      <ol class="screens">
+        <li>
+          <img src="/media/shot-01.webp" alt="London to New York: mostly smooth, about 35 minutes bumpy about 3 hours in, on a timeline and a map" width="600" height="1304" loading="lazy">
+          <h3>Know where it gets bumpy</h3>
+          <p>Your route, at your height and your time, from NOAA's global weather model.</p>
+        </li>
+        <li>
+          <img src="/media/shot-02.webp" alt="The panic button: You’re safe in your seat, Listen to the Captain, and Just breathe with me" width="600" height="1304" loading="lazy">
+          <h3>One tap, then breathe</h3>
+          <p>What's happening right now, in plain words, then breathing with gentle haptics.</p>
+        </li>
+        <li>
+          <img src="/media/shot-03.webp" alt="Every sound on board, from the cabin chimes to the barking dog under the floor" width="600" height="1304" loading="lazy">
+          <h3>That noise? Normal</h3>
+          <p>Every sound on board, explained and played, so it's familiar before you fly.</p>
+        </li>
+        <li>
+          <img src="/media/shot-05.webp" alt="A lesson, What holds a plane up, with Listen to the Captain" width="600" height="1304" loading="lazy">
+          <h3>A calm voice</h3>
+          <p>A short course from the flight deck, read aloud. It all works in airplane mode.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="price" aria-labelledby="price">
+      <h2 id="price">Free, and Pro</h2>
+      <div class="offers">
+        <div class="offer">
+          <h3>Free, always</h3>
+          <p>Nobody meets a paywall mid-panic.</p>
+          <ul>
+            <li>The panic button, breathing and grounding</li>
+            <li>The bump meter and the games</li>
+            <li>The essential sounds and the course's first lessons</li>
+            <li>A one-sentence forecast for every flight</li>
+            <li>Your logbook</li>
+          </ul>
+        </div>
+        <div class="offer pro">
+          <h3>Seatbelt Sign Pro</h3>
+          <p><span class="amount">$4.99</span> a week, <span class="amount">$29.99</span> a year with a 7-day free trial, or <span class="amount">$49.99</span> once. The App Store shows the price in your currency before you buy.</p>
+          <ul>
+            <li><b>The whole forecast.</b> Stretch by stretch on a timeline and a map, with the Captain's briefing.</li>
+            <li><b>Saved for the flight.</b> It works in airplane mode.</li>
+            <li><b>Heads-ups.</b> A chime a few minutes before a bumpy stretch, and an all-clear after it.</li>
+            <li><b>Every sound,</b> and the whole course read aloud by the Captain.</li>
+            <li><b>Cards for before:</b> the days before, the night before and the gate.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="notes">
+      <div>
+        <h2>A forecast, and not medical care</h2>
+        <p>The turbulence forecast is worked out from weather models and can be wrong; always follow your crew. Seatbelt Sign is not a medical product and does not diagnose or treat anything: if your fear is strong, talk to a doctor or therapist. The Captain is a character, not a real pilot, and his voice is AI-generated.</p>
+      </div>
+      <div>
+        <h2>Yours alone</h2>
+        <p>No account and no server of ours: your flights and logbook stay on your iPhone, and the weather comes straight from NOAA. <a href="/privacy/">The privacy policy</a> says what is kept and what is sent.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <nav aria-label="More"><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:spyridwn.pd@gmail.com">spyridwn.pd@gmail.com</a></nav>
+    <p>Seatbelt Sign is made by <a href="https://pikoulas.com/">Spyridon Pikoulas</a>. This site sets no cookies and counts no visits.</p>
+    <p>Apple, iPhone and App Store are trademarks of Apple Inc.</p>
+  </footer>
+</body>
+</html>

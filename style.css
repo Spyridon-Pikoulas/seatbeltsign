@@ -1,0 +1,205 @@
+/* Seatbelt Sign's site: the app's night cabin, the sign's amber only for the sign, and one moment of motion, the flight in the hero. */
+
+:root {
+  --night: #0F0F21;
+  --dusk: #29173A;
+  --sign: #FFBD52;          /* the seatbelt sign, lit, and the one button */
+  --on-sign: #0F0F21;
+  --rose: #F08BC4;          /* links, as the app's tint */
+  --text: #FFFFFF;
+  --mist: #B7B3C6;
+  --rule: #2E2944;
+  --card: rgb(255 255 255 / 0.06);
+  --smooth: #6BCCBF;        /* the air, as on the app's timeline */
+  --ripples: #B8DB8C;
+  --bumpy: #FFC761;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --gutter: max(clamp(20px, 5vw, 48px), env(safe-area-inset-left), env(safe-area-inset-right));
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --on: 3.4s;               /* the plane reaches the bumpy stretch (index.html's animateMotion: 0.6 s + 40% of 7 s) */
+  --lit: 2.45s;             /* and leaves it at 75% */
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--night);
+  color: var(--text);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--rule) var(--night);
+}
+::selection { color: var(--on-sign); background: var(--sign); }
+
+body {
+  margin: 0;
+  font: 17px/1.55 var(--font);
+  background: linear-gradient(180deg, var(--night) 0, var(--dusk) 900px, var(--night) 1800px) no-repeat var(--night);
+}
+
+a { color: var(--rose); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 6px; }
+a { touch-action: manipulation; }
+.skip { position: absolute; left: var(--gutter); top: 8px; z-index: 2; padding: 10px 16px; border-radius: 10px; color: var(--on-sign); background: var(--sign); transform: translateY(-160%); }
+.skip:focus-visible { transform: none; }
+
+h1, h2, h3 { font-weight: 800; letter-spacing: -0.015em; text-wrap: balance; }
+
+.top, main, .foot { width: calc(100% - 2 * var(--gutter)); max-width: 1120px; margin-inline: auto; }
+
+/* Header and footer */
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: max(16px, env(safe-area-inset-top)); }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text); text-decoration: none; font-weight: 800; font-size: 20px; white-space: nowrap; }
+.brand img { border-radius: 8px; }
+nav { display: flex; flex-wrap: wrap; }
+nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--mist); text-decoration: none; border-radius: 10px; }
+nav a[aria-current] { color: var(--text); }
+.top nav { margin-right: -12px; }
+@media (hover: hover) and (pointer: fine) {
+  nav a:hover { color: var(--text); }
+  .store:hover { background: #FFC86E; }
+}
+
+.foot { margin-top: clamp(88px, 12vw, 144px); padding: 32px 0 max(40px, env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); color: var(--mist); font-size: 15px; }
+.foot nav { margin-left: -12px; }
+.foot p { margin: 12px 0 0; }
+
+/* The hero: what it says on the left, a flight's timeline on the right */
+
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: clamp(24px, 4vw, 64px); padding-top: clamp(40px, 7vw, 88px); }
+h1 { margin: 0; font-size: clamp(38px, 4.8vw, 62px); line-height: 1.05; letter-spacing: -0.025em; }
+.lede { margin: 24px 0 0; max-width: 33rem; font-size: clamp(18px, 1.6vw, 20px); color: var(--mist); }
+.get { margin-top: 32px; }
+.store {
+  display: inline-flex; align-items: center; min-height: 52px; margin: 0; padding: 0 24px; border-radius: 999px;
+  font-weight: 800; font-size: 18px; color: var(--on-sign); background: var(--sign); text-decoration: none;
+  user-select: none; -webkit-user-select: none; transition: transform 160ms var(--ease-out), background-color 160ms ease;
+}
+.store:active { transform: scale(0.97); }
+.store.soon { color: var(--text); background: var(--card); box-shadow: inset 0 0 0 1px var(--rule); }
+.note { margin: 12px 0 0; font-size: 15px; color: var(--mist); }
+
+/* The chart is drawn in a 640 x 360 box, as the app draws a flight: the dashed climb, cruise and
+   descent over the air's stretches, bumpier ones taller. */
+.flight { position: relative; padding: clamp(96px, 11vw, 128px) clamp(12px, 2vw, 24px) 8px; border-radius: 28px; background: var(--card); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08); }
+.chart { display: block; width: 100%; height: auto; overflow: visible; }
+.profile { fill: none; stroke: rgb(255 255 255 / 0.4); stroke-width: 2; stroke-dasharray: 5 6; }
+.smooth { fill: var(--smooth); }
+.ripples { fill: var(--ripples); }
+.bumpy { fill: var(--bumpy); }
+.hours text { font: 600 15px/1 var(--font); fill: var(--mist); text-anchor: middle; }
+#plane { fill: var(--text); }
+.moving use { transform: scale(1.3); }
+.still { display: none; }
+
+.sign {
+  position: absolute; top: 20px; right: 24px; width: clamp(60px, 7vw, 76px); aspect-ratio: 1; padding: 12px; border-radius: 24%;
+  color: rgb(255 255 255 / 0.22); background: #1A1830; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+.sign svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+.chip {
+  position: absolute; top: 34px; right: calc(24px + clamp(60px, 7vw, 76px) + 14px); margin: 0; padding: 8px 14px; border-radius: 999px;
+  font-weight: 700; font-size: 15px; white-space: nowrap; color: var(--text); background: rgb(255 255 255 / 0.1); opacity: 0;
+}
+.chip.on { color: var(--on-sign); background: var(--sign); }
+
+/* The flight, once per visit: the text rises; the plane takes off at 0.6 s, climbs, slows over the
+   bumpy stretch, which shakes it while the sign comes on with a chip, and lands into "Smooth air again". */
+@media (prefers-reduced-motion: no-preference) {
+  .pitch > * { animation: rise 640ms var(--ease-out) both; }
+  h1 { --rise: 18px; }
+  .lede { --rise: 10px; animation-delay: 100ms; }
+  .get { --rise: 6px; animation-delay: 180ms; }
+
+  .sign { animation: lit var(--lit) linear var(--on) both; }
+  .chip.on { animation: chip var(--lit) var(--ease-out) var(--on) both; }
+  .chip.off { animation: pop 420ms var(--spring) calc(var(--on) + var(--lit) + 120ms) both; }
+  .jolt { animation: jolt 350ms ease-in-out var(--on) 7; }
+  .waiting .flight *, .waiting .flight { animation-play-state: paused; }  /* until the chart is on screen (index.html's script) */
+}
+@media (prefers-reduced-motion: reduce) {
+  .moving { display: none; }  /* the flight's last frame: landed, smooth air again */
+  .still { display: inline; }
+  .chip.off { opacity: 1; }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(var(--rise)); } }
+@keyframes lit {
+  0%, 100% { color: rgb(255 255 255 / 0.22); background: #1A1830; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08); }
+  6%, 94% { color: var(--sign); background: #2C2213; box-shadow: inset 0 0 0 1px rgb(255 189 82 / 0.5), 0 0 48px 4px rgb(255 189 82 / 0.45); }
+}
+@keyframes chip {
+  0% { opacity: 0; transform: translateY(8px); }
+  8%, 90% { opacity: 1; transform: none; }
+  100% { opacity: 0; }
+}
+@keyframes pop { from { opacity: 0; transform: translateY(10px) scale(0.92); } to { opacity: 1; transform: none; } }
+@keyframes jolt {
+  0%, 100% { transform: none; }
+  25% { transform: translateY(-4px) rotate(-3deg); }
+  75% { transform: translateY(3px) rotate(2deg); }
+}
+
+/* Sections */
+
+main > section:not(.hero) { margin-top: clamp(88px, 12vw, 152px); }
+h2 { margin: 0 0 32px; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.12; }
+h3 { margin: 0; font-size: 21px; line-height: 1.25; }
+
+.screens { --gap: clamp(16px, 2.6vw, 36px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin: 0; padding: 0; list-style: none; }
+.screens img {
+  display: block; width: 100%; height: auto; margin-bottom: 24px; border-radius: 12.5% / 5.75%;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12), 0 28px 56px -28px rgb(0 0 0 / 0.8);
+}
+.screens p { margin: 6px 0 0; color: var(--mist); font-size: 16px; }
+
+.offers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.offer { padding-right: clamp(24px, 4vw, 56px); }
+.offer.pro { padding: 0 0 0 clamp(24px, 4vw, 56px); border-left: 1px solid var(--rule); }
+.offer h3 { font-size: clamp(24px, 2.4vw, 28px); }
+.offer > p { margin: 10px 0 0; color: var(--mist); }
+.amount { color: var(--text); font-weight: 700; }
+.offer ul { margin: 24px 0 0; padding-left: 1.2em; }
+.offer li { margin: 10px 0; }
+.offer li::marker { color: var(--rose); }
+.offer b { font-weight: 650; }
+
+.notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 6vw, 80px); }
+.notes h2 { margin-bottom: 12px; font-size: 24px; }
+.notes p { margin: 0; color: var(--mist); }
+
+/* Support and the policies */
+
+.prose { padding-top: clamp(32px, 6vw, 64px); }
+.prose > * { max-width: 40rem; }  /* the reading column, on the header's left edge */
+.prose h1 { margin: 0 0 8px; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; }
+.prose h2 { margin: 2.2em 0 0.5em; font-size: 24px; }
+.prose p, .prose li { color: #E4E1EE; }
+.prose li { margin: 0.5em 0; }
+.prose strong { color: var(--text); font-weight: 650; }
+
+/* Phones */
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: none; }
+  .top nav { flex-wrap: nowrap; }
+  .top nav a { padding: 0 8px; }
+  .top nav { margin-right: -8px; }
+  .brand { font-size: 17px; gap: 8px; }
+  .chip { top: 26px; font-size: 14px; }
+  .sign { top: 14px; right: 16px; }
+  .chip { right: calc(16px + clamp(60px, 7vw, 76px) + 12px); }
+  .screens {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto;
+    scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+  }
+  .screens::-webkit-scrollbar { display: none; }
+  .screens li { scroll-snap-align: start; }
+  .offers, .notes { grid-template-columns: none; }
+  .offer { padding: 0; }
+  .offer.pro { margin-top: 48px; padding: 40px 0 0; border-left: 0; border-top: 1px solid var(--rule); }
+}
